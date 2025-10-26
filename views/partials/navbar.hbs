@@ -1,0 +1,66 @@
+<header
+  class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom container"
+>
+  <a
+    href="/"
+    class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
+  >
+    <svg class="bi me-2" width="40" height="32" aria-hidden="true">
+      <use xlink:href="#bootstrap"></use>
+    </svg>
+    <span class="fs-3">Boom shop</span>
+  </a>
+  <ul class="nav nav-pills">
+    <li class="nav-item"><a
+        href="/"
+        class="nav-link active"
+        aria-current="page"
+      >Bosh sahifa</a></li>
+    {{#if isProducts}}
+      <li class="nav-item"><a
+          href="/"
+          class="nav-link active"
+          aria-current="page"
+        >Maxsulotlar</a></li>
+    {{else}}
+      <li class="nav-item"><a
+          href="/products"
+          class="nav-link"
+        >Maxsulotlar</a></li>
+    {{/if}}
+    {{#if isAdd}}
+      <li class="nav-item"><a href="/add" class="nav-link active">Add</a></li>
+    {{else}}
+      <li class="nav-item"><a href="/add" class="nav-link">Add</a></li>
+    {{/if}}
+    <div class="btn-group">
+      {{#if token}}
+        <button type="button" class="btn btn-danger">
+          <a href="/logout" class="text-white text-decoration-none">Log out</a>
+        </button>
+      {{else}}
+        {{#if isLogin}}
+          <button type="button" class="btn btn-outline-primary">
+            <a href="/login" class="text-danger text-decoration-none">Log in</a>
+          </button>
+        {{else}}
+          <button type="button" class="btn btn-primary">
+            <a href="/login" class="text-white text-decoration-none">Log in</a>
+          </button>
+        {{/if}}
+        {{#if isAuth}}
+          <button type="button" class="btn btn-outline-success"><a
+              class="text-danger text-decoration-none"
+              href="/register"
+            >Register</a></button>
+        {{else}}
+          <button type="button" class="btn btn-success"><a
+              class="text-white text-decoration-none"
+              href="/register"
+            >Register</a></button>
+        {{/if}}
+      {{/if}}
+
+    </div>
+  </ul>
+</header>

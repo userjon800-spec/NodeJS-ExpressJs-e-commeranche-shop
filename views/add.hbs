@@ -1,0 +1,62 @@
+<main class="form-signin w-75 m-auto">
+  {{#if loginError}}
+    <div class="alert alert-danger alert-dismissible fade show" roe="alert">
+      <strong>Error</strong>
+      {{loginError}}
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        arial-label="Close"
+      ></button>
+    </div>
+  {{/if}}
+  <form action="/add-products" method="post">
+    <h1 class="h3 mb-3 fw-normal">Add Products</h1>
+    <div class="form-floating mb-3">
+      <input
+        type="text"
+        class="form-control"
+        name="title"
+        id="floatingInput"
+        placeholder="Title"
+      />
+      <label for="floatingInput">Title</label>
+    </div>
+    <div class="form-floating mb-3">
+      <textarea
+        type="text"
+        class="form-control"
+        name="description"
+        id="floatingTextarea2"
+        placeholder="Description"
+        style="height: 100px;"
+      ></textarea>
+      <label for="floatingTextarea2">Description</label>
+    </div>
+    <div class="form-floating mb-3">
+      <input
+        type="text"
+        class="form-control"
+        name="img"
+        id="floatingInput"
+        placeholder="Image"
+      />
+      <label for="floatingInput">Image</label>
+    </div>
+    <div class="input-group mb-3">
+      <span class="input-group-text">$</span>
+      <div class="form-floating">
+        <input
+          type="text"
+          class="form-control"
+          name="price"
+          id="floatingInput"
+          placeholder="Price"
+        />
+        <label for="floatingInput">Price</label>
+      </div>
+    </div>
+    <button class="btn btn-primary w-100 py-2" type="submit">Add Proudcts</button>
+  </form>
+</main>
