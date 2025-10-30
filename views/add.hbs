@@ -13,6 +13,18 @@
   {{/if}}
   <form action="/add-products" method="post">
     <h1 class="h3 mb-3 fw-normal">Add Products</h1>
+    {{#if error_Add_Products}}
+    <div class="alert alert-danger alert-dismissible fade show" roe="alert">
+        <strong>Error</strong>
+        {{error_Add_Products}}
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+          arial-label="Close"
+        ></button>
+      </div>
+    {{/if}}
     <div class="form-floating mb-3">
       <input
         type="text"

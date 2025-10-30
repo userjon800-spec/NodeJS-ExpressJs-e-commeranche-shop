@@ -34,7 +34,7 @@
       <li class="nav-item"><a href="/add" class="nav-link">Add</a></li>
     {{/if}}
     <div class="btn-group">
-      {{#if token}}
+      {{#if @root.token}}
         <button type="button" class="btn btn-danger">
           <a href="/logout" class="text-white text-decoration-none">Log out</a>
         </button>
@@ -60,7 +60,6 @@
             >Register</a></button>
         {{/if}}
       {{/if}}
-
     </div>
   </ul>
 </header>

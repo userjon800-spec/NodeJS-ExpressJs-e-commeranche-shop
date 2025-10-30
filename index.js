@@ -4,13 +4,16 @@ import session from "express-session";
 // xozirda cookieParser va session mongoDB o'zida ishlatilinmaydi ularni alohida qilib yuklab olish kerak
 import AuthRoutes from "./routes/auth.js";
 import ProductsRoutes from "./routes/products.js";
-import varMiddleWare from "./middleware/var.js"
+import varMiddleWare from "./middleware/var.js";
 import { create } from "express-handlebars";
 import mongoose from "mongoose";
 // bu kutubxona mongoDb ishlatishda vositachi yokida ko'prik vazifasini bajaradi
 import flash from "connect-flash";
 // bu bizga input validation-larini boshqarishga yordam beradi
 import * as dotenv from "dotenv";
+import userMiddleware from "./middleware/user.js";
+// middleware
+import hbsHelper from "./utils/index.js";
 // import path, { dirname } from "path";
 // import { fileURLToPath } from "url";
 // __dirname & __filename
@@ -22,6 +25,7 @@ let app = express();
 let hbs = create({
   defaultLayout: "main",
   extname: "hbs",
+  helpers: hbsHelper,
   // bu yerda agar bu config yozilmasa ma'lumotlarni handlebars ko'rinishida yozishga to'g'ri keladi bu esa juda noqulay bu config bilan fayl nomlarini .hbs qilib keta-veramiz
 });
 app.engine("hbs", hbs.engine);
@@ -30,8 +34,8 @@ app.set("views", "./views");
 app.use(express.urlencoded({ extended: true }));
 // urlecoded bu input kelgan ma'lumotlarni ko'rishga yordam beradi
 app.use(express.json());
-
 app.use(cookieParser());
+// bu middleware cookie Parser
 app.use(
   session({
     secret: "keyboard cat",
@@ -43,12 +47,13 @@ app.use(
 app.use(flash());
 // flash
 app.use(express.static("public"));
-app.use(varMiddleWare)
+app.use(varMiddleWare);
 // static esa bu public ichidagi hamma narsani o'zgarmaydigan qiladi agar public ichidan nimadir ishlatmoqchi bo'lsak ushbu code yozish shart
 let PORT = process.env.PORT || 4100;
 app.use(AuthRoutes);
 app.use(ProductsRoutes);
 mongoose.set("strictQuery", false);
+app.use(userMiddleware);
 let connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URL, { useNewUrlParser: true });
@@ -62,8 +67,4 @@ app.listen(PORT, () => {
 });
 
 connectDB();
-
 // bu yerda handlebars kutubxonasi ishlatilingan
-
-
-// 3:17:17
